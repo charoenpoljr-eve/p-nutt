@@ -1143,16 +1143,6 @@ THM.addEventListener('click',function(){document.documentElement.classList.toggl
 <script>
 // ---- extras: 1% battery alert, tapback reactions, gag apps ----
 (function(){
-  var _cr=chatReady,shown=false;
-  chatReady=function(){_cr();if(shown)return;shown=true;setTimeout(batt,2200);};
-  function batt(){
-    var sc=document.createElement('div');sc.className='dlg-scrim';
-    sc.innerHTML='<div class="dlg" role="alertdialog"><h4>1% Battery Remaining</h4><p>Eve’s phone is about to die, so this message may be the last one 🪫</p><button type="button" data-k="lp">Low Power Mode</button><button type="button" data-k="x">Close</button></div>';
-    $('app').appendChild(sc);if(navigator.vibrate)navigator.vibrate([30,40,30]);try{tick();}catch(_){}
-    sc.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.k==='lp')toast('Low Power Mode on 🟡 …at 1%, it won’t help');sc.remove();});
-  }
-})();
-(function(){
   var TB=['❤️','👍','👎','😂','‼️','❓'],tm=null,sx=0,sy=0,pEl=null;
   function sel(t){return t.closest&&t.closest('.card > p, .card > h2');}
   function closeTb(){document.querySelectorAll('.tb').forEach(function(x){x.remove();});document.removeEventListener('pointerdown',away,true);}
@@ -1187,9 +1177,9 @@ THM.addEventListener('click',function(){document.documentElement.classList.toggl
   var today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});
   var diff=Math.round((Date.parse(today+'T00:00:00Z')-Date.parse(LAST_DAY+'T00:00:00Z'))/864e5);
   var n=Math.abs(diff),cap=document.querySelector('#hswg small');
-  if(diff<0){cap.textContent='UNTIL P’NUTT’S LAST DAY';document.getElementById('wgn').textContent=n;document.getElementById('wgl').textContent=(n===1?'day left':'days left')+' · make them count 🥹';}
-  else if(diff===0){cap.textContent='P’NUTT’S LAST DAY';document.getElementById('wgn').textContent='Today';document.getElementById('wgl').textContent='thank you for everything 💙';}
-  else{cap.textContent='SINCE P’NUTT’S LAST DAY';document.getElementById('wgn').textContent=n;document.getElementById('wgl').textContent=(n===1?'day':'days')+' · we miss you 🥲';}
+  if(diff<0){cap.textContent='UNTIL P’NUTT’S LAST DAY';document.getElementById('wgn').textContent=n;document.getElementById('wgl').textContent=(n===1?'day left':'days left');}
+  else if(diff===0){cap.textContent='P’NUTT’S LAST DAY';document.getElementById('wgn').textContent='Today';document.getElementById('wgl').textContent='last day';}
+  else{cap.textContent='SINCE P’NUTT’S LAST DAY';document.getElementById('wgn').textContent=n;document.getElementById('wgl').textContent=(n===1?'day':'days');}
   document.getElementById('hswg').addEventListener('click',function(){if(navigator.vibrate)navigator.vibrate(10);toast('Still counting… 💙');});
 })();
 </script>
